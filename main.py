@@ -21,6 +21,11 @@ LINE = (
 
 
 def main() -> None:
+    # Check the line against the competition gate before writing it: one
+    # single line of 1 to 280 characters. Failing loudly here beats
+    # handing in an entry the gate would refuse.
+    if "\n" in LINE or not 1 <= len(LINE) <= 280:
+        raise SystemExit(f"diary line breaks the gate: {len(LINE)} chars")
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
